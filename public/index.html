@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎄 Christmas Tree Wishlist Builder</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="snow-container" id="snowContainer"></div>
+
+    <div class="container">
+        <header>
+            <h1>🎄 Christmas Tree Wishlist Builder 🎁</h1>
+            <p class="subtitle">Create your perfect Christmas setup with AI-powered recommendations</p>
+        </header>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <main id="mainContent">
+            <!-- Step 1: Welcome & Name -->
+            <section class="step active" id="step1">
+                <div class="step-content">
+                    <h2>🌟 Welcome to Your Christmas Journey!</h2>
+                    <p>Let's create a magical wishlist tailored just for you.</p>
+                    <div class="input-group">
+                        <label for="userName">What's your name?</label>
+                        <input type="text" id="userName" placeholder="Enter your name" autocomplete="given-name">
+                    </div>
+                    <button class="btn btn-primary" onclick="nextStep(1)">Continue</button>
+                </div>
+            </section>
+
+            <!-- Step 2: Room Photo -->
+            <section class="step" id="step2">
+                <div class="step-content">
+                    <h2>📸 Show Us Your Space</h2>
+                    <p id="greetingText"></p>
+                    <p>Take a photo of the room where you'll set up your Christmas tree.</p>
+
+                    <div class="camera-section">
+                        <video id="roomVideo" autoplay playsinline></video>
+                        <canvas id="roomCanvas" style="display: none;"></canvas>
+                        <img id="roomPreview" style="display: none;" alt="Room preview">
+
+                        <div class="camera-controls">
+                            <button class="btn btn-secondary" id="startRoomCamera" onclick="startCamera('room')">
+                                📷 Start Camera
+                            </button>
+                            <button class="btn btn-primary" id="captureRoom" onclick="capturePhoto('room')" style="display: none;">
+                                ✨ Capture Photo
+                            </button>
+                            <button class="btn btn-secondary" id="retakeRoom" onclick="retakePhoto('room')" style="display: none;">
+                                🔄 Retake
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <button class="btn btn-back" onclick="prevStep(2)">← Back</button>
+                        <button class="btn btn-primary" id="analyzeRoom" onclick="analyzeRoomPhoto()" style="display: none;">
+                            Analyze Space →
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 3: Room Analysis Results -->
+            <section class="step" id="step3">
+                <div class="step-content">
+                    <h2>🏠 Your Space Analysis</h2>
+                    <div id="roomAnalysis" class="analysis-box">
+                        <div class="loader">Analyzing your space...</div>
+                    </div>
+                    <div class="navigation-buttons">
+                        <button class="btn btn-back" onclick="prevStep(3)">← Back</button>
+                        <button class="btn btn-primary" onclick="nextStep(3)">Continue →</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 4: Tree Style Preference -->
+            <section class="step" id="step4">
+                <div class="step-content">
+                    <h2>🎨 Choose Your Tree Style</h2>
+                    <p>What style speaks to your holiday spirit?</p>
+
+                    <div class="style-options">
+                        <label class="style-card">
+                            <input type="radio" name="treeStyle" value="traditional">
+                            <div class="style-content">
+                                <span class="style-icon">🎄</span>
+                                <h3>Traditional</h3>
+                                <p>Classic reds, greens, and golds</p>
+                            </div>
+                        </label>
+
+                        <label class="style-card">
+                            <input type="radio" name="treeStyle" value="minimalist">
+                            <div class="style-content">
+                                <span class="style-icon">✨</span>
+                                <h3>Minimalist</h3>
+                                <p>Simple, clean, and elegant</p>
+                            </div>
+                        </label>
+
+                        <label class="style-card">
+                            <input type="radio" name="treeStyle" value="nordic">
+                            <div class="style-content">
+                                <span class="style-icon">❄️</span>
+                                <h3>Nordic</h3>
+                                <p>Natural wood and white tones</p>
+                            </div>
+                        </label>
+
+                        <label class="style-card">
+                            <input type="radio" name="treeStyle" value="luxury">
+                            <div class="style-content">
+                                <span class="style-icon">👑</span>
+                                <h3>Luxury</h3>
+                                <p>Glamorous and sophisticated</p>
+                            </div>
+                        </label>
+
+                        <label class="style-card">
+                            <input type="radio" name="treeStyle" value="fantasy">
+                            <div class="style-content">
+                                <span class="style-icon">🦄</span>
+                                <h3>Fantasy</h3>
+                                <p>Whimsical and magical</p>
+                            </div>
+                        </label>
+
+                        <label class="style-card">
+                            <input type="radio" name="treeStyle" value="colorful">
+                            <div class="style-content">
+                                <span class="style-icon">🌈</span>
+                                <h3>Colorful</h3>
+                                <p>Bright and vibrant</p>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <button class="btn btn-back" onclick="prevStep(4)">← Back</button>
+                        <button class="btn btn-primary" onclick="nextStep(4)">Continue →</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 5: Budget -->
+            <section class="step" id="step5">
+                <div class="step-content">
+                    <h2>💰 What's Your Budget?</h2>
+                    <p>This helps us find the perfect items for you.</p>
+
+                    <div class="budget-options">
+                        <label class="budget-card">
+                            <input type="radio" name="budget" value="under-100">
+                            <div class="budget-content">
+                                <h3>Under $100</h3>
+                                <p>Budget-friendly magic</p>
+                            </div>
+                        </label>
+
+                        <label class="budget-card">
+                            <input type="radio" name="budget" value="100-300">
+                            <div class="budget-content">
+                                <h3>$100 - $300</h3>
+                                <p>Balanced selection</p>
+                            </div>
+                        </label>
+
+                        <label class="budget-card">
+                            <input type="radio" name="budget" value="300-600">
+                            <div class="budget-content">
+                                <h3>$300 - $600</h3>
+                                <p>Premium choices</p>
+                            </div>
+                        </label>
+
+                        <label class="budget-card">
+                            <input type="radio" name="budget" value="600-plus">
+                            <div class="budget-content">
+                                <h3>$600+</h3>
+                                <p>Luxury experience</p>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <button class="btn btn-back" onclick="prevStep(5)">← Back</button>
+                        <button class="btn btn-primary" onclick="nextStep(5)">Continue →</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 6: Categories -->
+            <section class="step" id="step6">
+                <div class="step-content">
+                    <h2>🎁 Choose Your Wishlist Categories</h2>
+                    <p>Select all that interest you (at least one).</p>
+
+                    <div class="category-options">
+                        <label class="category-card">
+                            <input type="checkbox" name="categories" value="decorations">
+                            <div class="category-content">
+                                <span class="category-icon">🎨</span>
+                                <h3>Decorations</h3>
+                            </div>
+                        </label>
+
+                        <label class="category-card">
+                            <input type="checkbox" name="categories" value="lights">
+                            <div class="category-content">
+                                <span class="category-icon">💡</span>
+                                <h3>Lights</h3>
+                            </div>
+                        </label>
+
+                        <label class="category-card">
+                            <input type="checkbox" name="categories" value="ornaments">
+                            <div class="category-content">
+                                <span class="category-icon">🎀</span>
+                                <h3>Ornaments</h3>
+                            </div>
+                        </label>
+
+                        <label class="category-card">
+                            <input type="checkbox" name="categories" value="gifts">
+                            <div class="category-content">
+                                <span class="category-icon">🎁</span>
+                                <h3>Gifts</h3>
+                            </div>
+                        </label>
+
+                        <label class="category-card">
+                            <input type="checkbox" name="categories" value="tech">
+                            <div class="category-content">
+                                <span class="category-icon">📱</span>
+                                <h3>Tech Items</h3>
+                            </div>
+                        </label>
+
+                        <label class="category-card">
+                            <input type="checkbox" name="categories" value="books">
+                            <div class="category-content">
+                                <span class="category-icon">📚</span>
+                                <h3>Books</h3>
+                            </div>
+                        </label>
+
+                        <label class="category-card">
+                            <input type="checkbox" name="categories" value="fashion">
+                            <div class="category-content">
+                                <span class="category-icon">👗</span>
+                                <h3>Fashion</h3>
+                            </div>
+                        </label>
+
+                        <label class="category-card">
+                            <input type="checkbox" name="categories" value="experiences">
+                            <div class="category-content">
+                                <span class="category-icon">🎭</span>
+                                <h3>Experiences</h3>
+                            </div>
+                        </label>
+
+                        <label class="category-card">
+                            <input type="checkbox" name="categories" value="handmade">
+                            <div class="category-content">
+                                <span class="category-icon">✂️</span>
+                                <h3>Handmade</h3>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <button class="btn btn-back" onclick="prevStep(6)">← Back</button>
+                        <button class="btn btn-primary" onclick="nextStep(6)">Continue →</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 7: Additional Photos (Optional) -->
+            <section class="step" id="step7">
+                <div class="step-content">
+                    <h2>📷 Add More Inspiration (Optional)</h2>
+                    <p>Take photos of objects or décor you like to refine your style.</p>
+
+                    <div class="additional-photos">
+                        <div id="photoGallery" class="photo-gallery"></div>
+
+                        <div class="camera-section">
+                            <video id="additionalVideo" autoplay playsinline style="display: none;"></video>
+                            <canvas id="additionalCanvas" style="display: none;"></canvas>
+
+                            <div class="camera-controls">
+                                <button class="btn btn-secondary" id="startAdditionalCamera" onclick="startCamera('additional')">
+                                    📷 Add Photo
+                                </button>
+                                <button class="btn btn-primary" id="captureAdditional" onclick="capturePhoto('additional')" style="display: none;">
+                                    ✨ Capture
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <button class="btn btn-back" onclick="prevStep(7)">← Back</button>
+                        <button class="btn btn-primary" onclick="generateWishlist()">
+                            ✨ Generate My Wishlist
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 8: Final Wishlist -->
+            <section class="step" id="step8">
+                <div class="step-content">
+                    <h2>🎄 Your Personalized Christmas Wishlist</h2>
+                    <div id="wishlistContent" class="wishlist-content">
+                        <div class="loader">Creating your magical wishlist...</div>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <button class="btn btn-secondary" onclick="printWishlist()">
+                            🖨️ Print Wishlist
+                        </button>
+                        <button class="btn btn-primary" onclick="startOver()">
+                            🔄 Start Over
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,646 @@
+/* ===== CSS Variables ===== */
+:root {
+    --christmas-red: #c41e3a;
+    --christmas-green: #0f7d3f;
+    --christmas-gold: #d4af37;
+    --snow-white: #ffffff;
+    --warm-cream: #fef9f3;
+    --dark-green: #0a5c2e;
+    --light-gold: #f4e8c1;
+    --shadow: rgba(0, 0, 0, 0.1);
+    --border-radius: 12px;
+}
+
+/* ===== Global Styles ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f7d3f 0%, #0a5c2e 100%);
+    color: #333;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* ===== Snow Animation ===== */
+.snow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.snowflake {
+    position: absolute;
+    top: -10px;
+    color: white;
+    font-size: 1em;
+    opacity: 0.8;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+
+/* ===== Container ===== */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+/* ===== Header ===== */
+header {
+    text-align: center;
+    background: linear-gradient(135deg, var(--christmas-red), #8b1527);
+    color: var(--snow-white);
+    padding: 30px 20px;
+    border-radius: var(--border-radius);
+    margin-bottom: 30px;
+    box-shadow: 0 8px 20px var(--shadow);
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.subtitle {
+    font-size: 1.1em;
+    opacity: 0.95;
+}
+
+/* ===== Progress Bar ===== */
+.progress-bar {
+    background: rgba(255, 255, 255, 0.3);
+    height: 8px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background: linear-gradient(90deg, var(--christmas-gold), var(--light-gold));
+    height: 100%;
+    width: 12.5%;
+    transition: width 0.5s ease;
+    border-radius: 10px;
+}
+
+/* ===== Main Content ===== */
+main {
+    background: var(--warm-cream);
+    border-radius: var(--border-radius);
+    padding: 40px;
+    box-shadow: 0 10px 30px var(--shadow);
+    min-height: 500px;
+}
+
+/* ===== Steps ===== */
+.step {
+    display: none;
+}
+
+.step.active {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.step-content h2 {
+    color: var(--dark-green);
+    margin-bottom: 15px;
+    font-size: 2em;
+}
+
+.step-content > p {
+    color: #666;
+    margin-bottom: 25px;
+    font-size: 1.1em;
+}
+
+/* ===== Input Groups ===== */
+.input-group {
+    margin-bottom: 25px;
+}
+
+.input-group label {
+    display: block;
+    font-weight: 600;
+    color: var(--dark-green);
+    margin-bottom: 8px;
+    font-size: 1.1em;
+}
+
+.input-group input[type="text"] {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1.1em;
+    transition: border-color 0.3s;
+}
+
+.input-group input[type="text"]:focus {
+    outline: none;
+    border-color: var(--christmas-green);
+}
+
+/* ===== Buttons ===== */
+.btn {
+    padding: 14px 30px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 600;
+    margin: 5px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--christmas-red), #8b1527);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(196, 30, 58, 0.4);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, var(--christmas-green), var(--dark-green));
+    color: white;
+}
+
+.btn-secondary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(15, 125, 63, 0.4);
+}
+
+.btn-back {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-back:hover {
+    background: #5a6268;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ===== Camera Section ===== */
+.camera-section {
+    background: white;
+    padding: 20px;
+    border-radius: var(--border-radius);
+    margin: 20px 0;
+    box-shadow: 0 4px 10px var(--shadow);
+}
+
+#roomVideo, #additionalVideo {
+    width: 100%;
+    max-width: 600px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+#roomPreview {
+    width: 100%;
+    max-width: 600px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.camera-controls {
+    text-align: center;
+}
+
+/* ===== Style Options ===== */
+.style-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.style-card {
+    position: relative;
+    cursor: pointer;
+}
+
+.style-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+}
+
+.style-content {
+    background: white;
+    padding: 20px;
+    border-radius: var(--border-radius);
+    border: 3px solid transparent;
+    transition: all 0.3s;
+    text-align: center;
+    height: 100%;
+}
+
+.style-card:hover .style-content {
+    border-color: var(--light-gold);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px var(--shadow);
+}
+
+.style-card input[type="radio"]:checked + .style-content {
+    border-color: var(--christmas-red);
+    background: linear-gradient(135deg, #fff 0%, #ffe8ec 100%);
+}
+
+.style-icon {
+    font-size: 3em;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.style-content h3 {
+    color: var(--dark-green);
+    margin-bottom: 5px;
+    font-size: 1.2em;
+}
+
+.style-content p {
+    color: #666;
+    font-size: 0.9em;
+}
+
+/* ===== Budget Options ===== */
+.budget-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.budget-card {
+    position: relative;
+    cursor: pointer;
+}
+
+.budget-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+}
+
+.budget-content {
+    background: white;
+    padding: 25px;
+    border-radius: var(--border-radius);
+    border: 3px solid transparent;
+    transition: all 0.3s;
+    text-align: center;
+}
+
+.budget-card:hover .budget-content {
+    border-color: var(--light-gold);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px var(--shadow);
+}
+
+.budget-card input[type="radio"]:checked + .budget-content {
+    border-color: var(--christmas-green);
+    background: linear-gradient(135deg, #fff 0%, #e8f5ed 100%);
+}
+
+.budget-content h3 {
+    color: var(--dark-green);
+    margin-bottom: 5px;
+    font-size: 1.3em;
+}
+
+.budget-content p {
+    color: #666;
+}
+
+/* ===== Category Options ===== */
+.category-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.category-card {
+    position: relative;
+    cursor: pointer;
+}
+
+.category-card input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+}
+
+.category-content {
+    background: white;
+    padding: 20px;
+    border-radius: var(--border-radius);
+    border: 3px solid transparent;
+    transition: all 0.3s;
+    text-align: center;
+}
+
+.category-card:hover .category-content {
+    border-color: var(--light-gold);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px var(--shadow);
+}
+
+.category-card input[type="checkbox"]:checked + .category-content {
+    border-color: var(--christmas-gold);
+    background: linear-gradient(135deg, #fff 0%, #fef9f3 100%);
+}
+
+.category-icon {
+    font-size: 2.5em;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.category-content h3 {
+    color: var(--dark-green);
+    font-size: 1.1em;
+}
+
+/* ===== Photo Gallery ===== */
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.photo-item {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px var(--shadow);
+}
+
+.photo-item img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.photo-item .remove-photo {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: var(--christmas-red);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    font-size: 1.2em;
+}
+
+/* ===== Analysis Box ===== */
+.analysis-box {
+    background: white;
+    padding: 25px;
+    border-radius: var(--border-radius);
+    border-left: 5px solid var(--christmas-green);
+    margin: 20px 0;
+    box-shadow: 0 4px 10px var(--shadow);
+}
+
+.analysis-box h3 {
+    color: var(--dark-green);
+    margin-bottom: 10px;
+}
+
+.analysis-box p {
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.analysis-box ul {
+    margin-left: 20px;
+    color: #555;
+    line-height: 1.8;
+}
+
+/* ===== Wishlist Content ===== */
+.wishlist-content {
+    margin: 20px 0;
+}
+
+.wishlist-summary {
+    background: linear-gradient(135deg, var(--christmas-red), #8b1527);
+    color: white;
+    padding: 25px;
+    border-radius: var(--border-radius);
+    margin-bottom: 25px;
+}
+
+.wishlist-summary h3 {
+    margin-bottom: 15px;
+    font-size: 1.5em;
+}
+
+.wishlist-summary p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.category-section {
+    margin-bottom: 30px;
+}
+
+.category-header {
+    background: linear-gradient(135deg, var(--christmas-green), var(--dark-green));
+    color: white;
+    padding: 15px 20px;
+    border-radius: var(--border-radius);
+    margin-bottom: 15px;
+}
+
+.category-header h3 {
+    font-size: 1.5em;
+}
+
+.wishlist-items {
+    display: grid;
+    gap: 15px;
+}
+
+.wishlist-item {
+    background: white;
+    padding: 20px;
+    border-radius: var(--border-radius);
+    border-left: 4px solid var(--christmas-gold);
+    box-shadow: 0 4px 10px var(--shadow);
+    transition: transform 0.3s;
+}
+
+.wishlist-item:hover {
+    transform: translateX(5px);
+}
+
+.wishlist-item h4 {
+    color: var(--dark-green);
+    margin-bottom: 8px;
+    font-size: 1.2em;
+}
+
+.wishlist-item .price {
+    color: var(--christmas-red);
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 1.1em;
+}
+
+.wishlist-item .description {
+    color: #666;
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.wishlist-item .match-reason {
+    color: var(--christmas-green);
+    font-style: italic;
+    font-size: 0.95em;
+}
+
+/* ===== Loader ===== */
+.loader {
+    text-align: center;
+    padding: 40px;
+    color: var(--dark-green);
+    font-size: 1.2em;
+}
+
+.loader::after {
+    content: '';
+    display: block;
+    margin: 20px auto;
+    width: 50px;
+    height: 50px;
+    border: 5px solid var(--light-gold);
+    border-top-color: var(--christmas-gold);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ===== Navigation Buttons ===== */
+.navigation-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    gap: 10px;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2em;
+    }
+
+    main {
+        padding: 25px;
+    }
+
+    .style-options,
+    .budget-options,
+    .category-options {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    }
+
+    .navigation-buttons {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+
+    header h1 {
+        font-size: 1.5em;
+    }
+
+    .subtitle {
+        font-size: 0.9em;
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    .step-content h2 {
+        font-size: 1.5em;
+    }
+}
+
+/* ===== Print Styles ===== */
+@media print {
+    body {
+        background: white;
+    }
+
+    .snow-container,
+    .progress-bar,
+    .navigation-buttons,
+    header {
+        display: none;
+    }
+
+    main {
+        box-shadow: none;
+        padding: 20px;
+    }
+
+    .wishlist-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}
